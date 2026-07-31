@@ -12,6 +12,10 @@ pub mod remote_debug;
 pub mod telemetry_log;
 #[cfg(all(target_os = "macos", feature = "visual-tests"))]
 pub mod visual_tests;
+#[cfg(target_os = "macos")]
+mod webview_preview;
+#[cfg(target_os = "macos")]
+mod webview_preview_modal;
 #[cfg(target_os = "windows")]
 pub(crate) mod windows_only_instance;
 
@@ -910,6 +914,9 @@ fn register_actions(
     _: &mut Window,
     cx: &mut Context<Workspace>,
 ) {
+    #[cfg(target_os = "macos")]
+    webview_preview_modal::register(workspace);
+
     workspace
         .register_action(|_, _: &OpenDocs, _, cx| cx.open_url(DOCS_URL))
         .register_action(|_, _: &OpenStatusPage, _, cx| cx.open_url(STATUS_URL))
